@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 651 791" role="img" aria-label="SysStacks">
+  <defs>
+    <linearGradient id="ss" gradientUnits="userSpaceOnUse" x1="0" y1="785" x2="645" y2="0">
+      <stop offset="0" stop-color="#0e3390"/>
+      <stop offset=".45" stop-color="#1e73e8"/>
+      <stop offset="1" stop-color="#00bcff"/>
+    </linearGradient>
+    <linearGradient id="ssEdge" gradientUnits="userSpaceOnUse" x1="0" y1="785" x2="645" y2="0">
+      <stop offset="0" stop-color="#1e40af"/>
+      <stop offset="1" stop-color="#7dd3fc"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#ss)" stroke="url(#ssEdge)" stroke-width="3.5">
+    <path d="M0,157 L0,134.5 A134.5,134.5 0 0 1 134.5,0 L645,0 L645,97 L134.5,97 A37.5,37.5 0 0 0 97,134.5 L97,157 Z"/>
+    <path d="M160,172 L134.5,172 A134.5,134.5 0 0 0 0,306.5 A134.5,134.5 0 0 0 134.5,441 L160,441 L160,344 L134.5,344 A37.5,37.5 0 0 1 97,306.5 A37.5,37.5 0 0 1 134.5,269 L160,269 Z"/>
+    <rect x="175" y="172" width="470" height="97" rx="6"/>
+    <rect x="175" y="344" width="295" height="97" rx="6"/>
+    <path d="M485,344 L510.5,344 A134.5,134.5 0 0 1 645,478.5 A134.5,134.5 0 0 1 510.5,613 L485,613 L485,516 L510.5,516 A37.5,37.5 0 0 0 548,478.5 A37.5,37.5 0 0 0 510.5,441 L485,441 Z"/>
+    <rect x="0" y="516" width="470" height="97" rx="6"/>
+    <path d="M645,628 L645,650.5 A134.5,134.5 0 0 1 510.5,785 L0,785 L0,688 L510.5,688 A37.5,37.5 0 0 0 548,650.5 L548,628 Z"/>
+  </g>
+</svg>
