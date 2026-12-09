@@ -17,7 +17,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | Variable | Purpose |
 |---|---|
 | `GEMINI_API_KEY` | Gemini chatbot API key (optional; falls back to FAQ replies) |
-| `GEMINI_MODEL` | Gemini model name (default `gemini-2.0-flash`) |
+| `GEMINI_MODEL` | Gemini model name (default `gemini-3.5-flash-lite`) |
 | `WEB3FORMS_ACCESS_KEY` | Contact / enquiry form delivery |
 | `WEB3FORMS_APPLICATION_KEY` | Careers application form (falls back to access key) |
 | `CRM_BASE_URL` | Careers openings/apply CRM base URL |
