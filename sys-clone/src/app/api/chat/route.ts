@@ -20,33 +20,32 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Message is required." }, { status: 400 });
     }
 
-    const apiKey = process.env.OPENAI_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
       return NextResponse.json({ reply: fallbackReply(message) });
     }
 
-    const base = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(
-      /\/$/,
-      "",
-    );
-    const model = process.env.CHAT_MODEL || "gpt-4o-mini";
+    const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-    const messages = [
-      { role: "system", content: SYSTEM },
+    const contents = [
       ...history.slice(-12).map((t) => ({
-        role: t.role === "model" ? "assistant" : "user",
-        content: String(t.text || "").slice(0, 2000),
+        role: t.role === "model" ? "model" : "user",
+        parts: [{ text: String(t.text || "").slice(0, 2000) }],
       })),
-      { role: "user", content: message },
+      { role: "user", parts: [{ text: message }] },
     ];
 
-    const res = await fetch(`${base}/chat/completions`, {
+    const res = await fetch(url, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ model, messages, temperature: 0.4 }),
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM }] },
+        contents,
+        generationConfig: { temperature: 0.4, maxOutputTokens: 500 },
+      }),
     });
 
     const data = await res.json().catch(() => null);
@@ -55,7 +54,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ reply: fallbackReply(message) });
     }
 
-    const reply = data?.choices?.[0]?.message?.content?.trim();
+    const reply = data?.candidates?.[0]?.content?.parts
+      ?.map((p: { text?: string }) => p?.text || "")
+      .join("")
+      .trim();
     if (!reply) {
       return NextResponse.json({ reply: fallbackReply(message) });
     }
